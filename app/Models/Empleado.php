@@ -3,6 +3,7 @@
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\SoftDeletes;
 
 class Empleado extends Model
@@ -24,12 +25,18 @@ class Empleado extends Model
         'foto',
     ];
 
-    public function cargo()
+    /**
+     * @return BelongsTo<Cargo, $this>
+     */
+    public function cargo(): BelongsTo
     {
         return $this->belongsTo(Cargo::class, 'idcargo', 'idcargo');
     }
 
-    public function nivel()
+    /**
+     * @return BelongsTo<Nivel, $this>
+     */
+    public function nivel(): BelongsTo
     {
         return $this->belongsTo(Nivel::class, 'idnivel', 'idnivel');
     }

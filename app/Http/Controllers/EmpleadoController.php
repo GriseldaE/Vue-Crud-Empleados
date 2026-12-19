@@ -5,13 +5,16 @@ namespace App\Http\Controllers;
 use App\Models\Cargo;
 use App\Models\Empleado;
 use App\Models\Nivel;
+use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Storage;
 use Illuminate\Validation\Rule;
 use Inertia\Inertia;
+use Inertia\Response;
 
 class EmpleadoController extends Controller
 {
-    public function index()
+    public function index(): Response
     {
         $empleados = Empleado::with(['cargo', 'nivel'])
             ->orderBy('idempleado', 'asc')
@@ -24,7 +27,7 @@ class EmpleadoController extends Controller
         ]);
     }
 
-    public function store(Request $request)
+    public function store(Request $request): RedirectResponse
     {
         $validated = $request->validate([
             'nombre' => ['required', 'string', 'max:100'],
@@ -52,7 +55,7 @@ class EmpleadoController extends Controller
         return redirect()->back();
     }
 
-    public function update(Request $request, $id)
+    public function update(Request $request, int $id): RedirectResponse
     {
         $empleado = Empleado::findOrFail($id);
 
@@ -85,7 +88,7 @@ class EmpleadoController extends Controller
         return redirect()->back();
     }
 
-    public function destroy($id)
+    public function destroy(int $id): RedirectResponse
     {
         $empleado = Empleado::findOrFail($id);
 
