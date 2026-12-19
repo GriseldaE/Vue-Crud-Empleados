@@ -58,5 +58,9 @@ jobs:
       - name: Setup Application
         run: composer setup
 
+      - name: Format generated files
+        run: npx vp check --fix
+
       - name: Run CI Checks
         run: composer ci:check
+
