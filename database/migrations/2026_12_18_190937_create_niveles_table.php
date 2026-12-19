@@ -12,7 +12,7 @@ return new class extends Migration
             $table->id('idnivel');
             $table->unsignedBigInteger('idcargo');
             $table->string('nivel');
-            $table->double('salario');
+            $table->double('salario');  
             $table->timestamps();
         });
         DB::statement('ALTER TABLE niveles ADD CONSTRAINT check_salario_positivo CHECK (salario > 0)');
