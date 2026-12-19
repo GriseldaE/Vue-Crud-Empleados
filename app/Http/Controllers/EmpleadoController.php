@@ -19,20 +19,20 @@ class EmpleadoController extends Controller
 
         return Inertia::render('Crud', [
             'empleados' => $empleados,
-            'cargos'    => Cargo::all(),
-            'niveles'   => Nivel::all(),
+            'cargos' => Cargo::all(),
+            'niveles' => Nivel::all(),
         ]);
     }
 
     public function store(Request $request)
     {
         $validated = $request->validate([
-            'nombre'             => ['required', 'string', 'max:100'],
-            'primer_apellido'    => ['required', 'string', 'max:100'],
-            'segundo_apellido'   => ['required', 'string', 'max:100'],
-            'email'              => ['required', 'email', 'max:100', 'unique:empleados,email'],
-            'idcargo'            => ['required', 'integer', 'exists:cargos,idcargo'],
-            'idnivel'            => [
+            'nombre' => ['required', 'string', 'max:100'],
+            'primer_apellido' => ['required', 'string', 'max:100'],
+            'segundo_apellido' => ['required', 'string', 'max:100'],
+            'email' => ['required', 'email', 'max:100', 'unique:empleados,email'],
+            'idcargo' => ['required', 'integer', 'exists:cargos,idcargo'],
+            'idnivel' => [
                 'required',
                 'integer',
                 Rule::exists('niveles', 'idnivel')->where(function ($query) use ($request) {
@@ -40,7 +40,7 @@ class EmpleadoController extends Controller
                 }),
             ],
             'fecha_contratacion' => ['required', 'date'],
-            'foto'               => ['nullable', 'image', 'mimes:jpg,jpeg,png,webp', 'max:2048'],
+            'foto' => ['nullable', 'image', 'mimes:jpg,jpeg,png,webp', 'max:2048'],
         ]);
 
         if ($request->hasFile('foto')) {
@@ -51,23 +51,24 @@ class EmpleadoController extends Controller
 
         return redirect()->back();
     }
-      public function update(Request $request, $id)
+
+    public function update(Request $request, $id)
     {
         $empleado = Empleado::findOrFail($id);
 
         $validated = $request->validate([
-            'nombre'             => ['required', 'string', 'max:100'],
-            'primer_apellido'    => ['required', 'string', 'max:100'],
-            'segundo_apellido'   => ['nullable', 'string', 'max:100'],
-            'email'              => ['required', 'email', 'max:100', Rule::unique('empleados', 'email')->ignore($empleado->idempleado, 'idempleado')],
-            'idcargo'            => ['required', 'integer', 'exists:cargos,idcargo'],
-            'idnivel'            => [
+            'nombre' => ['required', 'string', 'max:100'],
+            'primer_apellido' => ['required', 'string', 'max:100'],
+            'segundo_apellido' => ['nullable', 'string', 'max:100'],
+            'email' => ['required', 'email', 'max:100', Rule::unique('empleados', 'email')->ignore($empleado->idempleado, 'idempleado')],
+            'idcargo' => ['required', 'integer', 'exists:cargos,idcargo'],
+            'idnivel' => [
                 'required',
                 'integer',
                 Rule::exists('niveles', 'idnivel')->where(fn ($q) => $q->where('idcargo', $request->idcargo)),
             ],
             'fecha_contratacion' => ['required', 'date'],
-            'foto'               => ['nullable', 'image', 'mimes:jpg,jpeg,png,webp', 'max:2048'],
+            'foto' => ['nullable', 'image', 'mimes:jpg,jpeg,png,webp', 'max:2048'],
         ]);
 
         if ($request->hasFile('foto')) {
@@ -87,10 +88,9 @@ class EmpleadoController extends Controller
     public function destroy($id)
     {
         $empleado = Empleado::findOrFail($id);
-        
+
         $empleado->delete();
 
         return redirect()->back();
     }
 }
-

@@ -58,7 +58,7 @@ watch(
         if (cargoAnterior !== '' && nuevoCargo !== cargoAnterior) {
             form.idnivel = '';
         }
-    }
+    },
 );
 
 // Abre el modal vacío para Agregar
@@ -132,285 +132,499 @@ const guardarEmpleado = () => {
 
 // Elimina el empleado usando SoftDelete
 const eliminarEmpleado = (empleado: Empleado) => {
-    if (confirm(`¿Seguro que deseas eliminar a ${empleado.nombre} ${empleado.primer_apellido}?`)) {
+    if (
+        confirm(
+            `¿Seguro que deseas eliminar a ${empleado.nombre} ${empleado.primer_apellido}?`,
+        )
+    ) {
         router.delete(`/empleados/${empleado.idempleado}`);
     }
 };
 </script>
 
-
 <template>
-  <div class="w-full bg-black flex items-center justify-center min-h-screen p-2">
-    <div class="container max-w-8xl">
-      <div class="bg-white rounded-xl shadow-md overflow-hidden">
-        <!-- Encabezado y botón -->
-        <div class="p-6 border-b border-gray-200">
-          <div class="flex flex-col md:flex-row md:items-center md:justify-between">
-            <div>
-              <h2 class="text-xl font-bold text-gray-800">Registro de Empleados</h2>
-            </div>
-            <div class="mt-4 md:mt-0">
-              <button
-                @click="abrirModal"
-                type="button"
-                class="bg-indigo-600 hover:bg-indigo-700 text-white font-medium py-2 px-4 rounded-lg transition duration-150 ease-in-out cursor-pointer"
-              >
-                Agregar Empleado
-              </button>
-            </div>
-          </div>
-        </div>
-        
-        <!-- Tabla -->
-        <div class="overflow-x-auto">
-          <table class="min-w-full divide-y divide-gray-200">
-            <thead class="bg-gray-50">
-              <tr>
-                <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Nombre</th>
-                <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Primer apellido</th>
-                <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Segundo apellido</th>
-                <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Email</th>
-                <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Cargo</th>
-                <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Salario</th>
-                <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Fecha de contratación</th>
-                <th scope="col" class="px-6 py-3 text-center text-xs font-medium text-gray-500 uppercase tracking-wider">Acciones</th>
-              </tr>
-            </thead>
-            <tbody class="bg-white divide-y divide-gray-200">
-              <tr 
-                v-for="empleado in empleados" 
-                :key="empleado.idempleado" 
-                class="hover:bg-gray-50 transition-colors duration-150"
-              >
-                <td class="px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-900">{{ empleado.nombre }}</td>
-                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900">{{ empleado.primer_apellido }}</td>
-                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900">{{ empleado.segundo_apellido }}</td>
-                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900">{{ empleado.email }}</td>
-                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900 capitalize">{{ empleado.cargo?.nombre_cargo }}</td>
-                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900">${{ empleado.nivel?.salario }}</td>
-                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900">{{ empleado.fecha_contratacion }}</td>
-                <td class="px-6 py-4 whitespace-nowrap text-right text-sm font-medium">
-                  <a 
-                    v-if="empleado.foto" 
-                    :href="`/storage/${empleado.foto}`" 
-                    target="_blank" 
-                    class="text-gray-600 hover:text-gray-900 mr-3"
-                  >
-                    Ver foto
-                  </a>
-                  <button @click="abrirModalEditar(empleado)" class="bg-blue-500 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded-full mr-3">
-                    Editar
-                  </button>
-                  <button @click="eliminarEmpleado(empleado)" class="bg-red-500 hover:bg-red-700 text-white font-bold py-2 px-4 rounded-full">
-                    Eliminar
-                  </button>
-                </td>
-              </tr>
-            </tbody>
-          </table>
-        </div>
-      </div>
-    </div>
-       <!-- Formulario Modal Emergente -->
     <div
-      v-if="mostrarModal"
-      class="fixed inset-0 z-50 flex items-center justify-center bg-black/70 p-4 overflow-y-auto"
+        class="flex min-h-screen w-full items-center justify-center bg-black p-2"
     >
-      <div class="bg-white rounded-xl shadow-xl w-full max-w-lg overflow-hidden my-8">
-        <!-- Encabezado -->
-        <div class="px-6 py-4 border-b border-gray-200 flex justify-between items-center">
-          <h3 class="uppercase tracking-wide text-gray-800 text-sm font-bold">Agregar Empleado</h3>
-          <button
-            @click="cerrarModal"
-            type="button"
-            class="text-gray-400 hover:text-gray-600 text-2xl leading-none cursor-pointer"
-          >
-            &times;
-          </button>
+        <div class="max-w-8xl container">
+            <div class="overflow-hidden rounded-xl bg-white shadow-md">
+                <!-- Encabezado y botón -->
+                <div class="border-b border-gray-200 p-6">
+                    <div
+                        class="flex flex-col md:flex-row md:items-center md:justify-between"
+                    >
+                        <div>
+                            <h2 class="text-xl font-bold text-gray-800">
+                                Registro de Empleados
+                            </h2>
+                        </div>
+                        <div class="mt-4 md:mt-0">
+                            <button
+                                @click="abrirModal"
+                                type="button"
+                                class="cursor-pointer rounded-lg bg-indigo-600 px-4 py-2 font-medium text-white transition duration-150 ease-in-out hover:bg-indigo-700"
+                            >
+                                Agregar Empleado
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Tabla -->
+                <div class="overflow-x-auto">
+                    <table class="min-w-full divide-y divide-gray-200">
+                        <thead class="bg-gray-50">
+                            <tr>
+                                <th
+                                    scope="col"
+                                    class="px-6 py-3 text-left text-xs font-medium tracking-wider text-gray-500 uppercase"
+                                >
+                                    Nombre
+                                </th>
+                                <th
+                                    scope="col"
+                                    class="px-6 py-3 text-left text-xs font-medium tracking-wider text-gray-500 uppercase"
+                                >
+                                    Primer apellido
+                                </th>
+                                <th
+                                    scope="col"
+                                    class="px-6 py-3 text-left text-xs font-medium tracking-wider text-gray-500 uppercase"
+                                >
+                                    Segundo apellido
+                                </th>
+                                <th
+                                    scope="col"
+                                    class="px-6 py-3 text-left text-xs font-medium tracking-wider text-gray-500 uppercase"
+                                >
+                                    Email
+                                </th>
+                                <th
+                                    scope="col"
+                                    class="px-6 py-3 text-left text-xs font-medium tracking-wider text-gray-500 uppercase"
+                                >
+                                    Cargo
+                                </th>
+                                <th
+                                    scope="col"
+                                    class="px-6 py-3 text-left text-xs font-medium tracking-wider text-gray-500 uppercase"
+                                >
+                                    Salario
+                                </th>
+                                <th
+                                    scope="col"
+                                    class="px-6 py-3 text-left text-xs font-medium tracking-wider text-gray-500 uppercase"
+                                >
+                                    Fecha de contratación
+                                </th>
+                                <th
+                                    scope="col"
+                                    class="px-6 py-3 text-center text-xs font-medium tracking-wider text-gray-500 uppercase"
+                                >
+                                    Acciones
+                                </th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y divide-gray-200 bg-white">
+                            <tr
+                                v-for="empleado in empleados"
+                                :key="empleado.idempleado"
+                                class="transition-colors duration-150 hover:bg-gray-50"
+                            >
+                                <td
+                                    class="px-6 py-4 text-sm font-medium whitespace-nowrap text-gray-900"
+                                >
+                                    {{ empleado.nombre }}
+                                </td>
+                                <td
+                                    class="px-6 py-4 text-sm whitespace-nowrap text-gray-900"
+                                >
+                                    {{ empleado.primer_apellido }}
+                                </td>
+                                <td
+                                    class="px-6 py-4 text-sm whitespace-nowrap text-gray-900"
+                                >
+                                    {{ empleado.segundo_apellido }}
+                                </td>
+                                <td
+                                    class="px-6 py-4 text-sm whitespace-nowrap text-gray-900"
+                                >
+                                    {{ empleado.email }}
+                                </td>
+                                <td
+                                    class="px-6 py-4 text-sm whitespace-nowrap text-gray-900 capitalize"
+                                >
+                                    {{ empleado.cargo?.nombre_cargo }}
+                                </td>
+                                <td
+                                    class="px-6 py-4 text-sm whitespace-nowrap text-gray-900"
+                                >
+                                    ${{ empleado.nivel?.salario }}
+                                </td>
+                                <td
+                                    class="px-6 py-4 text-sm whitespace-nowrap text-gray-900"
+                                >
+                                    {{ empleado.fecha_contratacion }}
+                                </td>
+                                <td
+                                    class="px-6 py-4 text-right text-sm font-medium whitespace-nowrap"
+                                >
+                                    <a
+                                        v-if="empleado.foto"
+                                        :href="`/storage/${empleado.foto}`"
+                                        target="_blank"
+                                        class="mr-3 text-gray-600 hover:text-gray-900"
+                                    >
+                                        Ver foto
+                                    </a>
+                                    <button
+                                        @click="abrirModalEditar(empleado)"
+                                        class="mr-3 rounded-full bg-blue-500 px-4 py-2 font-bold text-white hover:bg-blue-700"
+                                    >
+                                        Editar
+                                    </button>
+                                    <button
+                                        @click="eliminarEmpleado(empleado)"
+                                        class="rounded-full bg-red-500 px-4 py-2 font-bold text-white hover:bg-red-700"
+                                    >
+                                        Eliminar
+                                    </button>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
         </div>
-
-        <form @submit.prevent="guardarEmpleado" class="w-full max-w-lg p-6">
-          <!-- Fila 1: Nombre y Primer Apellido -->
-          <div class="flex flex-wrap -mx-3 mb-6">
-            <div class="w-full md:w-1/2 px-3 mb-6 md:mb-0">
-              <label class="block uppercase tracking-wide text-gray-700 text-xs font-bold mb-2" for="nombre">
-                Nombre *
-              </label>
-              <input
-                v-model="form.nombre"
-                id="nombre"
-                type="text"
-                placeholder="Carlos"
-                required
-                :class="[
-                  'appearance-none block w-full bg-gray-200 text-gray-700 border rounded py-3 px-4 mb-2 leading-tight focus:outline-none focus:bg-white',
-                  form.errors.nombre ? 'border-red-500' : 'border-gray-200 focus:border-gray-500'
-                ]"
-              />
-              <p v-if="form.errors.nombre" class="text-red-500 text-xs italic">{{ form.errors.nombre }}</p>
-            </div>
-
-            <div class="w-full md:w-1/2 px-3">
-              <label class="block uppercase tracking-wide text-gray-700 text-xs font-bold mb-2" for="primer_apellido">
-                Primer Apellido *
-              </label>
-              <input
-                v-model="form.primer_apellido"
-                id="primer_apellido"
-                type="text"
-                placeholder="Mendoza"
-                required
-                :class="[
-                  'appearance-none block w-full bg-gray-200 text-gray-700 border rounded py-3 px-4 mb-2 leading-tight focus:outline-none focus:bg-white',
-                  form.errors.primer_apellido ? 'border-red-500' : 'border-gray-200 focus:border-gray-500'
-                ]"
-              />
-              <p v-if="form.errors.primer_apellido" class="text-red-500 text-xs italic">{{ form.errors.primer_apellido }}</p>
-            </div>
-          </div>
-          <!-- Fila 2: Segundo Apellido y Email -->
-          <div class="flex flex-wrap -mx-3 mb-6">
-            <div class="w-full md:w-1/2 px-3 mb-6 md:mb-0">
-              <label class="block uppercase tracking-wide text-gray-700 text-xs font-bold mb-2" for="segundo_apellido">
-                Segundo Apellido*
-              </label>
-              <input
-                v-model="form.segundo_apellido"
-                id="segundo_apellido"
-                type="text"
-                placeholder="Ruiz"
-                :class="[
-                  'appearance-none block w-full bg-gray-200 text-gray-700 border rounded py-3 px-4 mb-2 leading-tight focus:outline-none focus:bg-white',
-                  form.errors.segundo_apellido ? 'border-red-500' : 'border-gray-200 focus:border-gray-500'
-                ]"
-              />
-              <p v-if="form.errors.segundo_apellido" class="text-red-500 text-xs italic">{{ form.errors.segundo_apellido }}</p>
-            </div>
-
-            <div class="w-full md:w-1/2 px-3">
-              <label class="block uppercase tracking-wide text-gray-700 text-xs font-bold mb-2" for="email">
-                Email *
-              </label>
-              <input
-                v-model="form.email"
-                id="email"
-                type="email"
-                placeholder="correo@empresa.com"
-                required
-                :class="[
-                  'appearance-none block w-full bg-gray-200 text-gray-700 border rounded py-3 px-4 mb-2 leading-tight focus:outline-none focus:bg-white',
-                  form.errors.email ? 'border-red-500' : 'border-gray-200 focus:border-gray-500'
-                ]"
-              />
-              <p v-if="form.errors.email" class="text-red-500 text-xs italic">{{ form.errors.email }}</p>
-            </div>
-          </div>
-
-          <!-- Fila 3: Cargo, Nivel y Fecha -->
-          <div class="flex flex-wrap -mx-3 mb-6">
-            <div class="w-full md:w-1/3 px-3 mb-6 md:mb-0">
-              <label class="block uppercase tracking-wide text-gray-700 text-xs font-bold mb-2" for="idcargo">
-                Cargo *
-              </label>
-              <div class="relative">
-                <select
-                  v-model="form.idcargo"
-                  id="idcargo"
-                  required
-                  class="block appearance-none w-full bg-gray-200 border border-gray-200 text-gray-700 py-3 px-4 pr-8 rounded leading-tight focus:outline-none focus:bg-white focus:border-gray-500 capitalize"
-                >
-                  <option value="" disabled>Elige...</option>
-                  <option v-for="cargo in cargos" :key="cargo.idcargo" :value="cargo.idcargo">
-                    {{ cargo.nombre_cargo }}
-                  </option>
-                </select>
-                <div class="pointer-events-none absolute inset-y-0 right-0 flex items-center px-2 text-gray-700">
-                  <svg class="fill-current h-4 w-4" xmlns="http://w3.org" viewBox="0 0 20 20">
-                    <path d="M9.293 12.95l.707.707L15.657 8l-1.414-1.414L10 10.828 5.757 6.586 4.343 8z" />
-                  </svg>
-                </div>
-              </div>
-              <p v-if="form.errors.idcargo" class="text-red-500 text-xs italic mt-1">{{ form.errors.idcargo }}</p>
-            </div>
-
-            <div class="w-full md:w-1/3 px-3 mb-6 md:mb-0">
-              <label class="block uppercase tracking-wide text-gray-700 text-xs font-bold mb-2" for="idnivel">
-                Nivel *
-              </label>
-              <div class="relative">
-                <select
-                  v-model="form.idnivel"
-                  id="idnivel"
-                  :disabled="!form.idcargo"
-                  required
-                  class="block appearance-none w-full bg-gray-200 border border-gray-200 text-gray-700 py-3 px-4 pr-8 rounded leading-tight focus:outline-none focus:bg-white focus:border-gray-500 disabled:opacity-60"
-                >
-                  <option value="" disabled>{{ form.idcargo ? 'Elige...' : 'Cargo primero' }}</option>
-                  <option v-for="nivel in nivelesFiltrados" :key="nivel.idnivel" :value="nivel.idnivel">
-                    Niv. {{ nivel.nivel }} (${{ nivel.salario }})
-                  </option>
-                </select>
-                <div class="pointer-events-none absolute inset-y-0 right-0 flex items-center px-2 text-gray-700">
-                  <svg class="fill-current h-4 w-4" xmlns="http://w3.org" viewBox="0 0 20 20">
-                    <path d="M9.293 12.95l.707.707L15.657 8l-1.414-1.414L10 10.828 5.757 6.586 4.343 8z" />
-                  </svg>
-                </div>
-              </div>
-              <p v-if="form.errors.idnivel" class="text-red-500 text-xs italic mt-1">{{ form.errors.idnivel }}</p>
-            </div>
-
-            <div class="w-full md:w-1/3 px-3 mb-6 md:mb-0">
-              <label class="block uppercase tracking-wide text-gray-700 text-xs font-bold mb-2" for="fecha_contratacion">
-                Contratación *
-              </label>
-              <input
-                v-model="form.fecha_contratacion"
-                id="fecha_contratacion"
-                type="date"
-                required
-                class="appearance-none block w-full bg-gray-200 text-gray-700 border border-gray-200 rounded py-3 px-3 leading-tight focus:outline-none focus:bg-white focus:border-gray-500"
-              />
-              <p v-if="form.errors.fecha_contratacion" class="text-red-500 text-xs italic mt-1">{{ form.errors.fecha_contratacion }}</p>
-            </div>
-          </div>
-          <!-- Fila 4: Foto (Máx 2 MB) -->
-          <div class="flex flex-wrap -mx-3 mb-6">
-            <div class="w-full px-3">
-              <label class="block uppercase tracking-wide text-gray-700 text-xs font-bold mb-2" for="foto">
-                Foto del Empleado
-              </label>
-              <input
-                @change="seleccionarFoto"
-                id="foto"
-                type="file"
-                accept="image/*"
-                class="appearance-none block w-full bg-gray-200 text-gray-700 border border-gray-200 rounded py-2.5 px-4 mb-2 leading-tight focus:outline-none focus:bg-white focus:border-gray-500"
-              />
-              <p class="text-gray-600 text-xs italic">Formatos JPG, PNG o WEBP. Tamaño máximo permitido: 2 MB.</p>
-              <p v-if="errorFoto" class="text-red-500 text-xs italic mt-1">{{ errorFoto }}</p>
-              <p v-if="form.errors.foto" class="text-red-500 text-xs italic mt-1">{{ form.errors.foto }}</p>
-            </div>
-          </div>
-
-          <!-- Botones -->
-          <div class="flex justify-end gap-3 pt-4 border-t border-gray-200">
-            <button
-              @click="cerrarModal"
-              type="button"
-              class="bg-gray-200 hover:bg-gray-300 text-gray-700 font-bold py-2.5 px-5 rounded uppercase text-xs tracking-wide cursor-pointer"
+        <!-- Formulario Modal Emergente -->
+        <div
+            v-if="mostrarModal"
+            class="fixed inset-0 z-50 flex items-center justify-center overflow-y-auto bg-black/70 p-4"
+        >
+            <div
+                class="my-8 w-full max-w-lg overflow-hidden rounded-xl bg-white shadow-xl"
             >
-              Cancelar
-            </button>
-            <button
-              type="submit"
-              :disabled="form.processing"
-              class="bg-indigo-600 hover:bg-indigo-700 text-white font-bold py-2.5 px-5 rounded uppercase text-xs tracking-wide disabled:opacity-50 cursor-pointer"
-            >
-              {{ form.processing ? 'Guardando...' : 'Guardar Empleado' }}
-            </button>
-          </div>
-        </form>
-      </div>
+                <!-- Encabezado -->
+                <div
+                    class="flex items-center justify-between border-b border-gray-200 px-6 py-4"
+                >
+                    <h3
+                        class="text-sm font-bold tracking-wide text-gray-800 uppercase"
+                    >
+                        Agregar Empleado
+                    </h3>
+                    <button
+                        @click="cerrarModal"
+                        type="button"
+                        class="cursor-pointer text-2xl leading-none text-gray-400 hover:text-gray-600"
+                    >
+                        &times;
+                    </button>
+                </div>
+
+                <form
+                    @submit.prevent="guardarEmpleado"
+                    class="w-full max-w-lg p-6"
+                >
+                    <!-- Fila 1: Nombre y Primer Apellido -->
+                    <div class="-mx-3 mb-6 flex flex-wrap">
+                        <div class="mb-6 w-full px-3 md:mb-0 md:w-1/2">
+                            <label
+                                class="mb-2 block text-xs font-bold tracking-wide text-gray-700 uppercase"
+                                for="nombre"
+                            >
+                                Nombre *
+                            </label>
+                            <input
+                                v-model="form.nombre"
+                                id="nombre"
+                                type="text"
+                                placeholder="Carlos"
+                                required
+                                :class="[
+                                    'mb-2 block w-full appearance-none rounded border bg-gray-200 px-4 py-3 leading-tight text-gray-700 focus:bg-white focus:outline-none',
+                                    form.errors.nombre
+                                        ? 'border-red-500'
+                                        : 'border-gray-200 focus:border-gray-500',
+                                ]"
+                            />
+                            <p
+                                v-if="form.errors.nombre"
+                                class="text-xs text-red-500 italic"
+                            >
+                                {{ form.errors.nombre }}
+                            </p>
+                        </div>
+
+                        <div class="w-full px-3 md:w-1/2">
+                            <label
+                                class="mb-2 block text-xs font-bold tracking-wide text-gray-700 uppercase"
+                                for="primer_apellido"
+                            >
+                                Primer Apellido *
+                            </label>
+                            <input
+                                v-model="form.primer_apellido"
+                                id="primer_apellido"
+                                type="text"
+                                placeholder="Mendoza"
+                                required
+                                :class="[
+                                    'mb-2 block w-full appearance-none rounded border bg-gray-200 px-4 py-3 leading-tight text-gray-700 focus:bg-white focus:outline-none',
+                                    form.errors.primer_apellido
+                                        ? 'border-red-500'
+                                        : 'border-gray-200 focus:border-gray-500',
+                                ]"
+                            />
+                            <p
+                                v-if="form.errors.primer_apellido"
+                                class="text-xs text-red-500 italic"
+                            >
+                                {{ form.errors.primer_apellido }}
+                            </p>
+                        </div>
+                    </div>
+                    <!-- Fila 2: Segundo Apellido y Email -->
+                    <div class="-mx-3 mb-6 flex flex-wrap">
+                        <div class="mb-6 w-full px-3 md:mb-0 md:w-1/2">
+                            <label
+                                class="mb-2 block text-xs font-bold tracking-wide text-gray-700 uppercase"
+                                for="segundo_apellido"
+                            >
+                                Segundo Apellido*
+                            </label>
+                            <input
+                                v-model="form.segundo_apellido"
+                                id="segundo_apellido"
+                                type="text"
+                                placeholder="Ruiz"
+                                :class="[
+                                    'mb-2 block w-full appearance-none rounded border bg-gray-200 px-4 py-3 leading-tight text-gray-700 focus:bg-white focus:outline-none',
+                                    form.errors.segundo_apellido
+                                        ? 'border-red-500'
+                                        : 'border-gray-200 focus:border-gray-500',
+                                ]"
+                            />
+                            <p
+                                v-if="form.errors.segundo_apellido"
+                                class="text-xs text-red-500 italic"
+                            >
+                                {{ form.errors.segundo_apellido }}
+                            </p>
+                        </div>
+
+                        <div class="w-full px-3 md:w-1/2">
+                            <label
+                                class="mb-2 block text-xs font-bold tracking-wide text-gray-700 uppercase"
+                                for="email"
+                            >
+                                Email *
+                            </label>
+                            <input
+                                v-model="form.email"
+                                id="email"
+                                type="email"
+                                placeholder="correo@empresa.com"
+                                required
+                                :class="[
+                                    'mb-2 block w-full appearance-none rounded border bg-gray-200 px-4 py-3 leading-tight text-gray-700 focus:bg-white focus:outline-none',
+                                    form.errors.email
+                                        ? 'border-red-500'
+                                        : 'border-gray-200 focus:border-gray-500',
+                                ]"
+                            />
+                            <p
+                                v-if="form.errors.email"
+                                class="text-xs text-red-500 italic"
+                            >
+                                {{ form.errors.email }}
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Fila 3: Cargo, Nivel y Fecha -->
+                    <div class="-mx-3 mb-6 flex flex-wrap">
+                        <div class="mb-6 w-full px-3 md:mb-0 md:w-1/3">
+                            <label
+                                class="mb-2 block text-xs font-bold tracking-wide text-gray-700 uppercase"
+                                for="idcargo"
+                            >
+                                Cargo *
+                            </label>
+                            <div class="relative">
+                                <select
+                                    v-model="form.idcargo"
+                                    id="idcargo"
+                                    required
+                                    class="block w-full appearance-none rounded border border-gray-200 bg-gray-200 px-4 py-3 pr-8 leading-tight text-gray-700 capitalize focus:border-gray-500 focus:bg-white focus:outline-none"
+                                >
+                                    <option value="" disabled>Elige...</option>
+                                    <option
+                                        v-for="cargo in cargos"
+                                        :key="cargo.idcargo"
+                                        :value="cargo.idcargo"
+                                    >
+                                        {{ cargo.nombre_cargo }}
+                                    </option>
+                                </select>
+                                <div
+                                    class="pointer-events-none absolute inset-y-0 right-0 flex items-center px-2 text-gray-700"
+                                >
+                                    <svg
+                                        class="h-4 w-4 fill-current"
+                                        xmlns="http://w3.org"
+                                        viewBox="0 0 20 20"
+                                    >
+                                        <path
+                                            d="M9.293 12.95l.707.707L15.657 8l-1.414-1.414L10 10.828 5.757 6.586 4.343 8z"
+                                        />
+                                    </svg>
+                                </div>
+                            </div>
+                            <p
+                                v-if="form.errors.idcargo"
+                                class="mt-1 text-xs text-red-500 italic"
+                            >
+                                {{ form.errors.idcargo }}
+                            </p>
+                        </div>
+
+                        <div class="mb-6 w-full px-3 md:mb-0 md:w-1/3">
+                            <label
+                                class="mb-2 block text-xs font-bold tracking-wide text-gray-700 uppercase"
+                                for="idnivel"
+                            >
+                                Nivel *
+                            </label>
+                            <div class="relative">
+                                <select
+                                    v-model="form.idnivel"
+                                    id="idnivel"
+                                    :disabled="!form.idcargo"
+                                    required
+                                    class="block w-full appearance-none rounded border border-gray-200 bg-gray-200 px-4 py-3 pr-8 leading-tight text-gray-700 focus:border-gray-500 focus:bg-white focus:outline-none disabled:opacity-60"
+                                >
+                                    <option value="" disabled>
+                                        {{
+                                            form.idcargo
+                                                ? 'Elige...'
+                                                : 'Cargo primero'
+                                        }}
+                                    </option>
+                                    <option
+                                        v-for="nivel in nivelesFiltrados"
+                                        :key="nivel.idnivel"
+                                        :value="nivel.idnivel"
+                                    >
+                                        Niv. {{ nivel.nivel }} (${{
+                                            nivel.salario
+                                        }})
+                                    </option>
+                                </select>
+                                <div
+                                    class="pointer-events-none absolute inset-y-0 right-0 flex items-center px-2 text-gray-700"
+                                >
+                                    <svg
+                                        class="h-4 w-4 fill-current"
+                                        xmlns="http://w3.org"
+                                        viewBox="0 0 20 20"
+                                    >
+                                        <path
+                                            d="M9.293 12.95l.707.707L15.657 8l-1.414-1.414L10 10.828 5.757 6.586 4.343 8z"
+                                        />
+                                    </svg>
+                                </div>
+                            </div>
+                            <p
+                                v-if="form.errors.idnivel"
+                                class="mt-1 text-xs text-red-500 italic"
+                            >
+                                {{ form.errors.idnivel }}
+                            </p>
+                        </div>
+
+                        <div class="mb-6 w-full px-3 md:mb-0 md:w-1/3">
+                            <label
+                                class="mb-2 block text-xs font-bold tracking-wide text-gray-700 uppercase"
+                                for="fecha_contratacion"
+                            >
+                                Contratación *
+                            </label>
+                            <input
+                                v-model="form.fecha_contratacion"
+                                id="fecha_contratacion"
+                                type="date"
+                                required
+                                class="block w-full appearance-none rounded border border-gray-200 bg-gray-200 px-3 py-3 leading-tight text-gray-700 focus:border-gray-500 focus:bg-white focus:outline-none"
+                            />
+                            <p
+                                v-if="form.errors.fecha_contratacion"
+                                class="mt-1 text-xs text-red-500 italic"
+                            >
+                                {{ form.errors.fecha_contratacion }}
+                            </p>
+                        </div>
+                    </div>
+                    <!-- Fila 4: Foto (Máx 2 MB) -->
+                    <div class="-mx-3 mb-6 flex flex-wrap">
+                        <div class="w-full px-3">
+                            <label
+                                class="mb-2 block text-xs font-bold tracking-wide text-gray-700 uppercase"
+                                for="foto"
+                            >
+                                Foto del Empleado
+                            </label>
+                            <input
+                                @change="seleccionarFoto"
+                                id="foto"
+                                type="file"
+                                accept="image/*"
+                                class="mb-2 block w-full appearance-none rounded border border-gray-200 bg-gray-200 px-4 py-2.5 leading-tight text-gray-700 focus:border-gray-500 focus:bg-white focus:outline-none"
+                            />
+                            <p class="text-xs text-gray-600 italic">
+                                Formatos JPG, PNG o WEBP. Tamaño máximo
+                                permitido: 2 MB.
+                            </p>
+                            <p
+                                v-if="errorFoto"
+                                class="mt-1 text-xs text-red-500 italic"
+                            >
+                                {{ errorFoto }}
+                            </p>
+                            <p
+                                v-if="form.errors.foto"
+                                class="mt-1 text-xs text-red-500 italic"
+                            >
+                                {{ form.errors.foto }}
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Botones -->
+                    <div
+                        class="flex justify-end gap-3 border-t border-gray-200 pt-4"
+                    >
+                        <button
+                            @click="cerrarModal"
+                            type="button"
+                            class="cursor-pointer rounded bg-gray-200 px-5 py-2.5 text-xs font-bold tracking-wide text-gray-700 uppercase hover:bg-gray-300"
+                        >
+                            Cancelar
+                        </button>
+                        <button
+                            type="submit"
+                            :disabled="form.processing"
+                            class="cursor-pointer rounded bg-indigo-600 px-5 py-2.5 text-xs font-bold tracking-wide text-white uppercase hover:bg-indigo-700 disabled:opacity-50"
+                        >
+                            {{
+                                form.processing
+                                    ? 'Guardando...'
+                                    : 'Guardar Empleado'
+                            }}
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
     </div>
-  </div>
 </template>

@@ -14,8 +14,8 @@ return new class extends Migration
             $table->timestamps();
         });
         DB::statement("ALTER TABLE cargos ADD CONSTRAINT check_cargos_validos CHECK (nombre_cargo IN ('Auxiliar', 'Ingeniero','Licenciado','Gerente','Director'))");
-        
-        }
+
+    }
 
     public function down(): void
     {

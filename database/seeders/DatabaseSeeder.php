@@ -21,11 +21,11 @@ class DatabaseSeeder extends Seeder
             // Auxiliar (idnivel = 1 y 2)
             ['idcargo' => 1, 'nivel' => '1', 'salario' => 5000,  'created_at' => now(), 'updated_at' => now()], // idnivel = 1
             ['idcargo' => 1, 'nivel' => '2', 'salario' => 10000, 'created_at' => now(), 'updated_at' => now()], // idnivel = 2
-            
+
             // Licenciado (idnivel = 3 y 4)
             ['idcargo' => 2, 'nivel' => '2', 'salario' => 10000, 'created_at' => now(), 'updated_at' => now()], // idnivel = 3
             ['idcargo' => 2, 'nivel' => '3', 'salario' => 15000, 'created_at' => now(), 'updated_at' => now()], // idnivel = 4
-            
+
             // Ingeniero (idnivel = 5 y 6)
             ['idcargo' => 3, 'nivel' => '3', 'salario' => 15000, 'created_at' => now(), 'updated_at' => now()], // idnivel = 5
             ['idcargo' => 3, 'nivel' => '4', 'salario' => 20000, 'created_at' => now(), 'updated_at' => now()], // idnivel = 6

@@ -10,6 +10,7 @@ class Empleado extends Model
     use SoftDeletes;
 
     protected $table = 'empleados';
+
     protected $primaryKey = 'idempleado';
 
     protected $fillable = [
@@ -33,4 +34,3 @@ class Empleado extends Model
         return $this->belongsTo(Nivel::class, 'idnivel', 'idnivel');
     }
 }
-

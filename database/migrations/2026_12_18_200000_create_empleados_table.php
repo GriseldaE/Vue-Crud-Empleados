@@ -14,17 +14,16 @@ return new class extends Migration
             // Datos personales
             $table->string('nombre');
             $table->string('primer_apellido');
-            $table->string('segundo_apellido'); 
+            $table->string('segundo_apellido');
             $table->string('email')->unique();
 
-            // Llaves foráneas 
+            // Llaves foráneas
             $table->unsignedBigInteger('idcargo');
             $table->unsignedBigInteger('idnivel');
 
             $table->foreign('idcargo')->references('idcargo')->on('cargos');
             $table->foreign('idnivel')->references('idnivel')->on('niveles');
 
-           
             $table->date('fecha_contratacion');
             $table->string('foto')->nullable(); // max 2mb
 

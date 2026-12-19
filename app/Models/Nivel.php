@@ -7,8 +7,8 @@ use Illuminate\Database\Eloquent\Model;
 class Nivel extends Model
 {
     protected $table = 'niveles';
+
     protected $primaryKey = 'idnivel';
 
     protected $fillable = ['idcargo', 'nivel', 'salario'];
 }
-
